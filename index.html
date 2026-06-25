@@ -1,0 +1,9 @@
+<ul id="lista"></ul>
+
+<script>
+    fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome')
+        .then(res => res.json())
+        .then(estados => {
+            document.getElementById('lista').innerHTML = estados.map(e => `<li>${e.nome}</li>`).join('');
+        });
+</script>
